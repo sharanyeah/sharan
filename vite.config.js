@@ -5,15 +5,12 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const rawPort = process.env.PORT;
-if (!rawPort) {
-  throw new Error("PORT environment variable is required.");
-}
+const rawPort = process.env.PORT || "5173";
 const port = Number(rawPort);
-if (Number.isNaN(port) || port <= 0) {
+
+if (!Number.isInteger(port) || port <= 0 || port > 65535) {
   throw new Error(`Invalid PORT: "${rawPort}"`);
 }
-
 const basePath = process.env.BASE_PATH || "/";
 
 /**
